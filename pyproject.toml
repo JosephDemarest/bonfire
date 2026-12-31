@@ -1,0 +1,70 @@
+[project]
+name = "bonfire"
+version = "0.2.0"
+description = "Terminal mission control for coding-agent token usage, live output and API-equivalent cost"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Joseph Demarest" }]
+requires-python = ">=3.11"
+keywords = ["claude-code", "codex", "ccusage", "textual", "tui", "token-usage"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+]
+dependencies = ["textual>=8,<9"]
+
+[project.scripts]
+bonfire = "bonfire.cli:main"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.400",
+    "pytest>=8",
+    "pytest-asyncio>=1",
+    "pytest-xdist>=3.6",
+    "ruff>=0.12",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-n auto -m 'not live'"
+faulthandler_timeout = 180
+markers = [
+    "live: runs the real ccusage over this machine's own session logs",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PIE", "RUF", "SIM", "UP", "W"]
+ignore = [
+    "B905", # zips over parallel display lists are length-matched by construction
+    "E501", # the formatter owns line length; long Rich markup strings may exceed it
+    "RUF001", # box-drawing and multiplication glyphs are the point of a TUI
+    "RUF012", # Textual declares BINDINGS and friends as plain class attributes
+    "SIM105", # a bare pass carries the comment saying why the error is dropped
+    "SIM115", # locks and streamed mirrors outlive the block that opens them
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["SIM117"] # nested patches read better than one long with
+
+[tool.pyright]
+include = ["src", "tests"] # scripts/ declare their own dependencies inline
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"

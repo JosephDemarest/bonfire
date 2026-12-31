@@ -1,0 +1,37 @@
+{
+  "defaults": {
+    "mode": "calculate",
+    "pricingOverrides": {
+      "claude-sonnet-5-5": {
+        "inputCostPerToken": 0.000002,
+        "outputCostPerToken": 0.000010,
+        "cacheCreationInputTokenCost": 0.0000025,
+        "cacheReadInputTokenCost": 0.0000001
+      },
+      "claude-haiku-5-5": {
+        "inputCostPerToken": 0.0000001,
+        "outputCostPerToken": 0.0000005,
+        "cacheCreationInputTokenCost": 0.000000125,
+        "cacheReadInputTokenCost": 0.00000001
+      },
+      "gpt-6.1-sol": {
+        "inputCostPerToken": 0.000002,
+        "outputCostPerToken": 0.000010,
+        "cacheCreationInputTokenCost": 0.0000025,
+        "cacheReadInputTokenCost": 0.0000001
+      },
+      "kilo-auto/free": {
+        "inputCostPerToken": 0,
+        "outputCostPerToken": 0,
+        "cacheCreationInputTokenCost": 0,
+        "cacheReadInputTokenCost": 0
+      },
+      "openrouter/free": {
+        "inputCostPerToken": 0,
+        "outputCostPerToken": 0,
+        "cacheCreationInputTokenCost": 0,
+        "cacheReadInputTokenCost": 0
+      }
+    }
+  }
+}

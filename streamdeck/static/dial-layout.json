@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "bonfire-dial",
+  "controller": "Encoder",
+  "items": [
+    {"key":"title","type":"text","rect":[9,7,182,20],"font":{"size":14,"weight":700},"alignment":"left","color":"#67d9ec"},
+    {"key":"value","type":"text","rect":[10,29,180,36],"font":{"size":29,"weight":700},"alignment":"left","color":"#f1fbff"},
+    {"key":"trend","type":"text","rect":[10,67,180,14],"font":{"size":13},"alignment":"left","color":"#67d9ec"},
+    {"key":"note","type":"text","rect":[10,84,180,12],"font":{"size":10},"alignment":"left","color":"#93b0bd"}
+  ]
+}
